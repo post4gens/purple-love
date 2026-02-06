@@ -1,12 +1,12 @@
 const correctPassword = "sukuna";
 
 const messageText = `
-Eu te amo
 05/02 ficou marcado na minha alma.
 
 Foi o dia em que percebi
 que o futuro deixou de ser medo
 e virou sonho.
+
 Quando eu vi o nosso futuro
 cada vez mais perto,
 eu tive certeza:
@@ -35,23 +35,35 @@ const content = document.getElementById("content");
 const message = document.getElementById("message");
 const music = document.getElementById("music");
 
-function check(){
-  if(input.value.toLowerCase() === correctPassword){
+function check() {
+  if (input.value.toLowerCase() === correctPassword) {
     document.getElementById("login").style.display = "none";
     content.style.display = "block";
-    music.play().catch(()=>{});
+
+    music.volume = 0.8;
+    music.play().catch(() => {});
+
     typeWriter();
   } else {
     alert("Senha incorreta...");
   }
 }
 
-let i = 0;
+let index = 0;
 
-function typeWriter(){
-  if(i < messageText.length){
-    message.innerHTML += messageText.charAt(i);
-    i++;
-    setTimeout(typeWriter,40);
+function typeWriter() {
+  if (index < messageText.length) {
+    message.innerHTML += messageText.charAt(index);
+    index++;
+    setTimeout(typeWriter, 40);
   }
 }
+
+setInterval(() => {
+  const heart = document.createElement("span");
+  heart.innerHTML = "💜";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.getElementById("hearts").appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}, 400);
